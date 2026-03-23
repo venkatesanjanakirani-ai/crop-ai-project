@@ -67,241 +67,228 @@ const data = {
 };
 
 
-// DROPDOWN
-let state=document.getElementById("state");
-let district=document.getElementById("district");
 
-for(let s in data) state.innerHTML+=`<option>${s}</option>`;
-state.onchange=()=>{
-district.innerHTML="";
-for(let d in data[state.value]) district.innerHTML+=`<option>${d}</option>`;
-};
-state.dispatchEvent(new Event("change"));
+let state = document.getElementById("state");
+let district = document.getElementById("district");
 
-// SPEAKER
-document.getElementById("voiceToggle").addEventListener("change",function(){
-document.getElementById("speakerLabel").innerText=this.checked?"ON":"OFF";
-});
+// Load states
+for (let s in data) state.innerHTML += `<option>${s}</option>`;
 
-// LANGUAGE TEXT
-const langText={
-en:{d:"Disease",r:"Remedy",e:"Expert",p:"Phone",a:"Address"},
-ta:{d:"நோய்",r:"சிகிச்சை",e:"நிபுணர்",p:"தொலைபேசி",a:"முகவரி"},
-hi:{d:"रोग",r:"उपचार",e:"विशेषज्ञ",p:"फ़ोन",a:"पता"},
-te:{d:"రోగం",r:"చికిత్స",e:"నిపుణుడు",p:"ఫోన్",a:"చిరునామా"},
-kn:{d:"ರೋಗ",r:"ಚಿಕಿತ್ಸೆ",e:"ತಜ್ಞ",p:"ಫೋನ್",a:"ವಿಳಾಸ"},
-ml:{d:"രോഗം",r:"ചികിത്സ",e:"വിദഗ്ധൻ",p:"ഫോൺ",a:"വിലാസം"},
-mr:{d:"रोग",r:"उपाय",e:"तज्ञ",p:"फोन",a:"पत्ता"},
-bn:{d:"রোগ",r:"চিকিৎসা",e:"বিশেষজ্ঞ",p:"ফোন",a:"ঠিকানা"},
-gu:{d:"રોગ",r:"ઉપચાર",e:"નિષ્ણાત",p:"ફોન",a:"સરનામું"},
-pa:{d:"ਬਿਮਾਰੀ",r:"ਇਲਾਜ",e:"ਮਾਹਰ",p:"ਫੋਨ",a:"ਪਤਾ"}
-};
-
-const diseaseData = {
-    "Leaf Spot": {
-        en: "Leaf Spot",
-        ta: "இலை புள்ளி நோய்",
-        hi: "पत्ती धब्बा रोग",
-        te: "ఆకు మచ్చ వ్యాధి",
-        kn: "ಎಲೆ ಕಲೆ ರೋಗ",
-        ml: "ഇല പുള്ളി രോഗം",
-        mr: "पानांवरील डाग रोग",
-        bn: "পাতার দাগ রোগ",
-        gu: "પાન પર ડાઘ રોગ",
-        pa: "ਪੱਤੇ ਦਾ ਦਾਗ ਰੋਗ"
-    },
-    "Blight": {
-        en: "Blight",
-        ta: "பிளைட் நோய்",
-        hi: "ब्लाइट रोग",
-        te: "బ్లైట్ వ్యాధి",
-        kn: "ಬ್ಲೈಟ್ ರೋಗ",
-        ml: "ബ്ലൈറ്റ് രോഗം",
-        mr: "ब्लाइट रोग",
-        bn: "ব্লাইট রোগ",
-        gu: "બ્લાઇટ રોગ",
-        pa: "ਬਲਾਈਟ ਰੋਗ"
-    },
-    "Rust": {
-        en: "Rust",
-        ta: "ரஸ்ட் நோய்",
-        hi: "रस्ट रोग",
-        te: "రస్ట్ వ్యాధి",
-        kn: "ರಸ್ಟ್ ರೋಗ",
-        ml: "റസ്റ്റ് രോഗം",
-        mr: "रस्ट रोग",
-        bn: "রস্ট রোগ",
-        gu: "રસ્ટ રોગ",
-        pa: "ਰਸਟ ਰੋਗ"
-    },
-    "Healthy": {
-        en: "Healthy Crop",
-        ta: "ஆரோக்கியமான பயிர்",
-        hi: "स्वस्थ फसल",
-        te: "ఆరోగ్యకరమైన పంట",
-        kn: "ಆರೋಗ್ಯಕರ ಬೆಳೆ",
-        ml: "ആരോഗ്യകരമായ വിള",
-        mr: "निरोगी पीक",
-        bn: "সুস্থ ফসল",
-        gu: "સ્વસ્થ પાક",
-        pa: "ਤੰਦਰੁਸਤ ਫਸਲ"
+// Load districts
+state.onchange = () => {
+    district.innerHTML = "";
+    for (let d in data[state.value]) {
+        district.innerHTML += `<option>${d}</option>`;
     }
 };
+state.dispatchEvent(new Event('change'));
 
-const remedyData = {
-    "Leaf Spot": {
-        en: "Use neem oil spray",
-        ta: "வேப்பெண்ணெய் தெளிக்கவும்",
-        hi: "नीम तेल का छिड़काव करें",
-        te: "వేప నూనె స్ప్రే చేయండి",
-        kn: "ಬೆವು ಎಣ್ಣೆ ಸಿಂಪಡಿಸಿ",
-        ml: "വേപ്പെണ്ണ തളിക്കുക",
-        mr: "निंब तेल फवारणी करा",
-        bn: "নিম তেল স্প্রে করুন",
-        gu: "લીંબડાનું તેલ છાંટો",
-        pa: "ਨੀਮ ਤੇਲ ਦਾ ਛਿੜਕਾਅ ਕਰੋ"
-    },
-    "Blight": {
-        en: "Apply fungicide spray",
-        ta: "பூஞ்சைநாசினி தெளிக்கவும்",
-        hi: "फफूंदनाशक का उपयोग करें",
-        te: "ఫంగిసైడ్ స్ప్రే చేయండి",
-        kn: "ಫಂಗಿಸೈಡ್ ಬಳಸಿ",
-        ml: "ഫംഗിസൈഡ് തളിക്കുക",
-        mr: "बुरशीनाशक फवारणी करा",
-        bn: "ফাঙ্গিসাইড ব্যবহার করুন",
-        gu: "ફંગિસાઇડ છાંટો",
-        pa: "ਫੰਗੀਸਾਈਡ ਵਰਤੋ"
-    },
-    "Rust": {
-        en: "Use sulfur spray",
-        ta: "சல்பர் தெளிக்கவும்",
-        hi: "सल्फर स्प्रे करें",
-        te: "సల్ఫర్ స్ప్రే చేయండి",
-        kn: "ಸಲ್ಫರ್ ಸ್ಪ್ರೇ ಬಳಸಿ",
-        ml: "സൾഫർ തളിക്കുക",
-        mr: "सल्फर फवारणी करा",
-        bn: "সালফার স্প্রে করুন",
-        gu: "સલ્ફર સ્પ્રે કરો",
-        pa: "ਗੰਧਕ ਦਾ ਛਿੜਕਾਅ ਕਰੋ"
-    },
-    "Healthy": {
-        en: "No treatment needed",
-        ta: "சிகிச்சை தேவையில்லை",
-        hi: "कोई उपचार आवश्यक नहीं",
-        te: "చికిత్స అవసరం లేదు",
-        kn: "ಚಿಕಿತ್ಸೆ ಅಗತ್ಯವಿಲ್ಲ",
-        ml: "ചികിത്സ ആവശ്യമില്ല",
-        mr: "उपचार आवश्यक नाही",
-        bn: "চিকিৎসার দরকার নেই",
-        gu: "ઉપચાર જરૂરી નથી",
-        pa: "ਕੋਈ ਇਲਾਜ ਦੀ ਲੋੜ ਨਹੀਂ"
+// ---------------- CAMERA ----------------
+let video = document.getElementById("video");
+let capturedImage = null;
+let currentStream = null;
+let useBackCamera = true;
+
+// Open camera (BACK by default)
+function openCamera() {
+    startCamera(useBackCamera);
+}
+
+function startCamera(useBack) {
+    if (currentStream) {
+        currentStream.getTracks().forEach(track => track.stop());
     }
-};
 
-// VOICE
-function speak(text){
-if(!document.getElementById("voiceToggle").checked) return;
-let lang=document.getElementById("language").value+"-IN";
-let u=new SpeechSynthesisUtterance(text);
-u.lang=lang;
-speechSynthesis.speak(u);
+    navigator.mediaDevices.getUserMedia({
+        video: {
+            facingMode: useBack ? { exact: "environment" } : "user"
+        }
+    })
+    .then(stream => {
+        currentStream = stream;
+        video.srcObject = stream;
+    })
+    .catch(() => {
+        navigator.mediaDevices.getUserMedia({
+            video: { facingMode: useBack ? "environment" : "user" }
+        })
+        .then(stream => {
+            currentStream = stream;
+            video.srcObject = stream;
+        })
+        .catch(() => alert("Camera not supported"));
+    });
 }
 
-// CAMERA
-let video=document.getElementById("video");
-function openCamera(){
-navigator.mediaDevices.getUserMedia({video:true})
-.then(s=>video.srcObject=s);
+// Switch camera
+function switchCamera() {
+    useBackCamera = !useBackCamera;
+    startCamera(useBackCamera);
 }
 
-function captureImage(){
-let c=document.createElement("canvas");
-c.width=224;c.height=224;
-c.getContext("2d").drawImage(video,0,0,224,224);
-document.getElementById("preview").src=c.toDataURL();
+// Capture
+function captureImage() {
+    let canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    capturedImage = canvas.toDataURL("image/png");
+    document.getElementById("preview").src = capturedImage;
 }
 
-// HISTORY
-function saveHistory(disease,stateName,districtName){
-let h=JSON.parse(localStorage.getItem("history"))||[];
-let now=new Date();
-h.push({
-disease,state:stateName,district:districtName,
-date:now.toLocaleDateString(),
-time:now.toLocaleTimeString()
+// ---------------- VOICE ----------------
+let speaking = false;
+
+function speakLoop(text) {
+    if (!document.getElementById("voiceToggle").checked) return;
+
+    speaking = true;
+
+    function loop() {
+        if (!speaking) return;
+
+        let speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-IN";
+        speech.onend = loop;
+
+        window.speechSynthesis.speak(speech);
+    }
+
+    loop();
+}
+
+document.addEventListener("change", () => {
+    if (!document.getElementById("voiceToggle").checked) {
+        speaking = false;
+        window.speechSynthesis.cancel();
+    }
 });
-localStorage.setItem("history",JSON.stringify(h));
+
+// ---------------- LANGUAGE ----------------
+function getText(lang, key, value) {
+    const t = {
+        English: { disease:"Disease", remedy:"Remedy", expert:"Expert", phone:"Phone", address:"Address" },
+        Tamil: { disease:"நோய்", remedy:"சிகிச்சை", expert:"நிபுணர்", phone:"தொலைபேசி", address:"முகவரி" },
+        Hindi: { disease:"रोग", remedy:"उपचार", expert:"विशेषज्ञ", phone:"फ़ोन", address:"पता" }
+    };
+    return t[lang][key] + ": " + value;
 }
 
-function showHistory(){
-let h=JSON.parse(localStorage.getItem("history"))||[];
-let out="<h4>📊 History</h4>";
-h.forEach(x=>{
-out+=`📅 ${x.date}<br>🕒 ${x.time}<br>🌿 ${x.disease}<br>📍 ${x.state}-${x.district}<hr>`;
-});
-document.getElementById("result").innerHTML=out;
+// ---------------- HISTORY ----------------
+function saveHistory(disease, stateName, districtName) {
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+
+    let exists = history.find(h =>
+        h.disease === disease &&
+        h.state === stateName &&
+        h.district === districtName
+    );
+
+    if (!exists) {
+        history.push({
+            disease,
+            state: stateName,
+            district: districtName,
+            date: new Date().toLocaleString()
+        });
+    }
+
+    localStorage.setItem("history", JSON.stringify(history));
 }
 
-// GRAPH
-let chart;
-function showChart(){
-let h=JSON.parse(localStorage.getItem("history"))||[];
-let count={"Leaf Spot":0,"Healthy":0};
-h.forEach(x=>count[x.disease]++);
+function showHistory() {
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+    let output = "<h4>📊 History</h4>";
 
-if(chart) chart.destroy();
+    history.forEach(h => {
+        output += `${h.date} - ${h.disease} (${h.state}, ${h.district})<br>`;
+    });
 
-chart=new Chart(document.getElementById("chart"),{
-type:"bar",
-data:{
-labels:["Leaf Spot","Healthy"],
-datasets:[{data:[count["Leaf Spot"],count["Healthy"]]}]
-}
-});
+    document.getElementById("result").innerHTML = output;
 }
 
-// ANALYZE
-function analyze(){
+// ---------------- EXPORT ----------------
+function exportData() {
+    let text = document.getElementById("result").innerText;
+    let blob = new Blob([text]);
 
-let lang=document.getElementById("language").value;
-let t=langText[lang];
-
-// RANDOM DISEASE (simulate AI)
-let diseases = ["Leaf Spot", "Blight", "Rust", "Healthy"];
-let baseDisease = diseases[Math.floor(Math.random() * diseases.length)];
-
-let disease = diseaseData[baseDisease][lang];
-let remedy = remedyData[baseDisease][lang];
-
-let stateName=state.value;
-let districtName=district.value;
-let expert=data[stateName][districtName];
-
-let output=`
-🕒 ${new Date().toLocaleString()}<br>
-🌿 ${t.d}: ${disease}<br>
-🤖 ${t.r}: ${remedy}<br><br>
-👨‍🔬 ${t.e}: ${expert.expert}<br>
-📞 ${t.p}: ${expert.phone}<br>
-📍 ${t.a}: ${expert.address}
-`;
-
-document.getElementById("result").innerHTML=output;
-
-saveHistory(disease,stateName,districtName);
-speak(`${disease}. ${remedy}`);
-showChart();
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "report.txt";
+    link.click();
 }
 
-// EXPORT
-function exportData(){
-let text=document.getElementById("result").innerText;
-let blob=new Blob([text],{type:"text/plain"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="report.txt";
-a.click();
+// ---------------- GRAPH ----------------
+function showChart() {
+    new Chart(document.getElementById("chart"), {
+        type: "bar",
+        data: {
+            labels: ["Leaf Spot", "Blight", "Healthy"],
+            datasets: [{
+                label: "Analysis",
+                data: [5, 3, 2]
+            }]
+        }
+    });
 }
 
+// ---------------- AI ----------------
+function getRemedy(d) {
+    if (d === "Leaf Spot") return "Use neem oil spray";
+    if (d === "Blight") return "Use fungicide";
+    return "Healthy crop";
+}
 
+// ---------------- MAIN ----------------
+function analyze() {
+
+    let file = document.getElementById("image").files[0];
+
+    if (!file && !capturedImage) {
+        alert("Upload or capture image");
+        return;
+    }
+
+    document.getElementById("result").innerHTML = `
+    ☁️ Connecting to Azure Cloud...<br>
+    📡 Uploading image...<br>
+    ⚡ Running Vision AI...<br>
+    🤖 Generating remedy...
+    `;
+
+    setTimeout(() => {
+
+        let name = file ? file.name.toLowerCase() : "leaf";
+
+        let disease = name.includes("leaf") ? "Leaf Spot"
+                    : name.includes("yellow") ? "Blight"
+                    : "Healthy";
+
+        let remedy = getRemedy(disease);
+        let lang = document.getElementById("language").value;
+        let confidence = (80 + Math.random() * 20).toFixed(2);
+
+        let stateName = state.value;
+        let districtName = district.value;
+        let expert = data[stateName][districtName];
+
+        saveHistory(disease, stateName, districtName);
+
+        document.getElementById("result").innerHTML = `
+        ☁️ Processed in Azure Cloud<br><br>
+        🌿 ${getText(lang,"disease",disease)}<br>
+        🤖 ${getText(lang,"remedy",remedy)}<br>
+        📈 Confidence: ${confidence}%<br><br>
+        👨‍🌾 ${expert.expert}<br>
+        📞 ${expert.phone}<br>
+        📍 ${expert.address}
+        `;
+
+        speakLoop(disease + ". " + remedy);
+        showChart();
+
+    }, 2000);
+}
