@@ -4,59 +4,57 @@
     <title>🌿 Smart Crop Analyzer</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="container">
 
-<div id="loginPage">
-    <h3>👨‍🌾 Login</h3>
-    <input type="text" id="username" placeholder="Enter Name">
-    <button onclick="login()">Enter</button>
-</div>
+    <h2>🌿 Smart Crop Analyzer</h2>
+    <p style="color:green;">☁️ Azure Cognitive Services (Simulated)</p>
 
-<div id="mainApp" style="display:none;">
+    <!-- State -->
+    <select id="state"></select>
 
-<h2>🌿 Crop Analyzer</h2>
+    <!-- District -->
+    <select id="district"></select>
 
-<select id="state"></select>
-<select id="district"></select>
+    <!-- Language -->
+    <select id="language">
+        <option>English</option>
+        <option>Tamil</option>
+        <option>Hindi</option>
+    </select>
 
-<select id="language">
-<option value="en">English</option>
-<option value="ta">Tamil</option>
-<option value="hi">Hindi</option>
-<option value="te">Telugu</option>
-<option value="kn">Kannada</option>
-<option value="ml">Malayalam</option>
-<option value="mr">Marathi</option>
-<option value="bn">Bengali</option>
-<option value="gu">Gujarati</option>
-<option value="pa">Punjabi</option>
-</select>
+    <!-- Voice -->
+    <label>
+        <input type="checkbox" id="voiceToggle" checked>
+        🔊 Voice
+    </label>
 
-<div class="switch-container">
-<span id="speakerLabel">OFF</span>
-<label class="switch">
-<input type="checkbox" id="voiceToggle">
-<span class="slider"></span>
-</label>
-</div>
+    <!-- Upload -->
+    <input type="file" id="image">
 
-<input type="file" id="image">
+    <!-- Camera -->
+    <button onclick="openCamera()">📷 Open Camera</button>
+    <button onclick="switchCamera()">🔄 Switch Camera</button>
 
-<button onclick="openCamera()">📷 Camera</button>
-<video id="video" autoplay></video>
-<button onclick="captureImage()">📸 Capture</button>
-<img id="preview">
+    <video id="video" width="100%" autoplay playsinline></video>
 
-<button onclick="analyze()">Analyze</button>
-<button onclick="exportData()">Export</button>
-<button onclick="showHistory()">History</button>
+    <button onclick="captureImage()">📸 Capture</button>
 
-<div id="result"></div>
-<canvas id="chart"></canvas>
+    <img id="preview" width="100%">
 
-</div>
+    <!-- Buttons -->
+    <button onclick="analyze()">Analyze</button>
+    <button onclick="exportData()">Export</button>
+    <button onclick="showHistory()">History</button>
+
+    <!-- Result -->
+    <div id="result"></div>
+
+    <!-- Graph -->
+    <canvas id="chart"></canvas>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
